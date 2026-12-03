@@ -569,7 +569,7 @@ async function chargerJournal() {
   } else if (CONFIG.endpoint) {
     try { const r = await fetch(CONFIG.endpoint + "?action=journal&cle=" + encodeURIComponent(CLE)); ev = ev.concat(await r.json()); } catch (_) { $("#contenu-eq").innerHTML = '<div class="vide">Le journal n\'a pas pu être chargé. Réessayez dans un instant.</div>'; }
   }
-  EV = ev.sort((a, b) => String(a.quand).localeCompare(String(b.quand)));
+  EV = ev.sort((a, b) => String(a.quand).localeCompare(String(b.quand))); const ALIAS_DOSSIERS = {"KpAvg47": "aOXKgv9"}; ev.forEach(e => { if (ALIAS_DOSSIERS[e.candidat]) e.candidat = ALIAS_DOSSIERS[e.candidat]; if (e.classement) e.classement = e.classement.map(x => ALIAS_DOSSIERS[x] || x); });
   if (CONFIG.tally) EV.forEach(e => { const en = D.entreprises.find(x => x.id === e.entreprise), o = en && en.offres.find(x => x.id === e.offre); if (!o) return;
     if (e.action === "ajout") { const c = poolCand().find(x => x.id === e.candidat); if (c && !o.candidats.some(x => x.id === c.id)) o.candidats.push(Object.assign({}, c, {manuel: true, reserve: false, origine: "equipe"})); }
     else if (e.action === "ajout_retire") o.candidats = o.candidats.filter(x => x.id !== e.candidat); });
